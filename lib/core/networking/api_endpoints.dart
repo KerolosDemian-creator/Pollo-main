@@ -1,0 +1,10 @@
+class ApiEndpoints {
+  // static const String baseUrl = 'http://127.0.0.1:8000/api/v1/';
+  static const String baseUrl = 'https://pollostore.com/api/v1/';
+  static const String categories = 'categories';
+  static String subCategory(int id) => 'categories/$id/sub-categories';
+  static String topLevelCategory = 'categories/top-level';
+  static const String login = 'login';
+  static const String signUp = 'register';
+  static String subAds(int id) => 'ads?category_id=$id';
+}
