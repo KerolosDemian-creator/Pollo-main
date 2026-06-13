@@ -21,7 +21,7 @@ mixin _$MerchantModel {
   String get lastName;
   String? get phone;
   String get email;
-  String get username;
+  String? get username;
   @JsonKey(name: 'reviews_avg_rating')
   double get rating;
   @JsonKey(name: 'created_at')
@@ -80,7 +80,7 @@ abstract mixin class $MerchantModelCopyWith<$Res> {
       @JsonKey(name: 'last_name') String lastName,
       String? phone,
       String email,
-      String username,
+      String? username,
       @JsonKey(name: 'reviews_avg_rating') double rating,
       @JsonKey(name: 'created_at') DateTime createdAt});
 }
@@ -103,7 +103,7 @@ class _$MerchantModelCopyWithImpl<$Res>
     Object? lastName = null,
     Object? phone = freezed,
     Object? email = null,
-    Object? username = null,
+    Object? username = freezed,
     Object? rating = null,
     Object? createdAt = null,
   }) {
@@ -128,10 +128,10 @@ class _$MerchantModelCopyWithImpl<$Res>
           ? _self.email
           : email // ignore: cast_nullable_to_non_nullable
               as String,
-      username: null == username
+      username: freezed == username
           ? _self.username
           : username // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       rating: null == rating
           ? _self.rating
           : rating // ignore: cast_nullable_to_non_nullable
@@ -243,7 +243,7 @@ extension MerchantModelPatterns on MerchantModel {
             @JsonKey(name: 'last_name') String lastName,
             String? phone,
             String email,
-            String username,
+            String? username,
             @JsonKey(name: 'reviews_avg_rating') double rating,
             @JsonKey(name: 'created_at') DateTime createdAt)?
         $default, {
@@ -280,7 +280,7 @@ extension MerchantModelPatterns on MerchantModel {
             @JsonKey(name: 'last_name') String lastName,
             String? phone,
             String email,
-            String username,
+            String? username,
             @JsonKey(name: 'reviews_avg_rating') double rating,
             @JsonKey(name: 'created_at') DateTime createdAt)
         $default,
@@ -315,7 +315,7 @@ extension MerchantModelPatterns on MerchantModel {
             @JsonKey(name: 'last_name') String lastName,
             String? phone,
             String email,
-            String username,
+            String? username,
             @JsonKey(name: 'reviews_avg_rating') double rating,
             @JsonKey(name: 'created_at') DateTime createdAt)?
         $default,
@@ -340,7 +340,7 @@ class _MerchantModel implements MerchantModel {
       @JsonKey(name: 'last_name') required this.lastName,
       this.phone,
       required this.email,
-      required this.username,
+      this.username,
       @JsonKey(name: 'reviews_avg_rating') required this.rating,
       @JsonKey(name: 'created_at') required this.createdAt});
   factory _MerchantModel.fromJson(Map<String, dynamic> json) =>
@@ -359,7 +359,7 @@ class _MerchantModel implements MerchantModel {
   @override
   final String email;
   @override
-  final String username;
+  final String? username;
   @override
   @JsonKey(name: 'reviews_avg_rating')
   final double rating;
@@ -426,7 +426,7 @@ abstract mixin class _$MerchantModelCopyWith<$Res>
       @JsonKey(name: 'last_name') String lastName,
       String? phone,
       String email,
-      String username,
+      String? username,
       @JsonKey(name: 'reviews_avg_rating') double rating,
       @JsonKey(name: 'created_at') DateTime createdAt});
 }
@@ -449,7 +449,7 @@ class __$MerchantModelCopyWithImpl<$Res>
     Object? lastName = null,
     Object? phone = freezed,
     Object? email = null,
-    Object? username = null,
+    Object? username = freezed,
     Object? rating = null,
     Object? createdAt = null,
   }) {
@@ -474,10 +474,10 @@ class __$MerchantModelCopyWithImpl<$Res>
           ? _self.email
           : email // ignore: cast_nullable_to_non_nullable
               as String,
-      username: null == username
+      username: freezed == username
           ? _self.username
           : username // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       rating: null == rating
           ? _self.rating
           : rating // ignore: cast_nullable_to_non_nullable

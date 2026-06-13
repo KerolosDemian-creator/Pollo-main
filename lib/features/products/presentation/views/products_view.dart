@@ -3,7 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pollo/core/di/service_locator.dart';
 import 'package:pollo/core/widgets/custom_app_bar.dart';
-import 'package:pollo/features/products/presentation/manager/products_cubit.dart';
+import 'package:pollo/features/products/presentation/manager/product_cubit/product_cubit.dart';
+import 'package:pollo/features/products/presentation/manager/product_ui_states/products_cubit.dart';
 import 'package:pollo/features/products/presentation/views/widgets/products/products_body.dart';
 
 class ProductsView extends StatelessWidget {
@@ -11,10 +12,22 @@ class ProductsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt.get<ProductsCubit>(),
+    final Map<String, dynamic> arguments =
+        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
+    final String title = arguments['title'] as String;
+    final int id = arguments['id'] as int;
+
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => getIt.get<ProductsCubit>(),
+        ),
+        BlocProvider(
+          create: (_) => getIt.get<ProductCubit>()..getProducts(id),
+        ),
+      ],
       child: Scaffold(
-        appBar: const CustomAppBar(title: 'Pet Animals'),
+        appBar: CustomAppBar(title: title),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: const ProductsBody(),

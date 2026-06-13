@@ -69,7 +69,8 @@ class HomeSubcategoryGridViewBuilder extends StatelessWidget {
 
                 return GestureDetector(
                   onTap: () {
-                    context.pushNamed(Routes.products);
+                    context.pushNamed(Routes.products,
+                        arguments: {'title': item.name, 'id': item.id});
                   },
                   child: HomeSubcategoryGridViewItem(
                     image: item.image,

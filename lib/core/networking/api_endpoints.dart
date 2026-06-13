@@ -7,4 +7,6 @@ class ApiEndpoints {
   static const String login = 'login';
   static const String signUp = 'register';
   static String subAds(int id) => 'ads?category_id=$id';
+  static const String sendOtp = 'forgot-password/send-otp';
+  static String getProducts(int id) => 'products?sub_category=$id';
 }

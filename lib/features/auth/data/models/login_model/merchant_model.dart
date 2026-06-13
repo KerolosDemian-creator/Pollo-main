@@ -11,7 +11,7 @@ class MerchantModel with _$MerchantModel {
     @JsonKey(name: 'last_name') required String lastName,
     String? phone,
     required String email,
-    required String username,
+    String? username,
     @JsonKey(name: 'reviews_avg_rating') required double rating,
     @JsonKey(name: 'created_at') required DateTime createdAt,
   }) = _MerchantModel;
@@ -55,5 +55,5 @@ class MerchantModel with _$MerchantModel {
 
   @override
   // TODO: implement username
-  String get username => throw UnimplementedError();
+  String? get username => throw UnimplementedError();
 }

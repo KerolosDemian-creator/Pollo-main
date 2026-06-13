@@ -8,7 +8,7 @@ import 'package:pollo/core/resources/colors.dart';
 import 'package:pollo/core/resources/styles.dart';
 import 'package:pollo/core/widgets/app_button.dart';
 import 'package:pollo/core/widgets/app_drop_down.dart';
-import 'package:pollo/features/products/presentation/manager/products_cubit.dart';
+import 'package:pollo/features/products/presentation/manager/product_ui_states/products_cubit.dart';
 
 class ProductsFilterBottomSheet extends StatelessWidget {
   const ProductsFilterBottomSheet({
@@ -43,7 +43,8 @@ class ProductsFilterBottomSheet extends StatelessWidget {
                   final RangeValues rangeValues = cubit.selectedPriceRange;
                   return Text(
                     '${rangeValues.start.toInt()} EGP - ${rangeValues.end.toInt()} EGP',
-                    style: TextStyles.style14Medium(color: AppColors.secondaryText),
+                    style: TextStyles.style14Medium(
+                        color: AppColors.secondaryText),
                   );
                 },
               ),

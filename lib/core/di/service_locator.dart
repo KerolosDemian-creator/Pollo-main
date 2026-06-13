@@ -6,6 +6,7 @@ import 'package:pollo/core/networking/dio_factory.dart';
 import 'package:pollo/features/auth/data/repo/auth_repo_impl.dart';
 import 'package:pollo/features/auth/presentation/manager/auth_cubit/auth_cubit.dart';
 import 'package:pollo/features/auth/presentation/manager/login_cubit/login_cubit.dart';
+import 'package:pollo/features/auth/presentation/manager/send_otp_cubit/send_otp_cubit.dart';
 import 'package:pollo/features/auth/presentation/manager/sign_up_cubit/sign_up_cubit.dart';
 import 'package:pollo/features/bottom_nav/presentation/manager/bottom_nav_cubit.dart';
 import 'package:pollo/features/drawer_pages/presentation/manager/drawer_pages_cubit.dart';
@@ -15,7 +16,9 @@ import 'package:pollo/features/home/presentation/manager/get_sub_ads/get_sub_ads
 import 'package:pollo/features/home/presentation/manager/get_sub_categories/get_sub_categories_cubit.dart';
 import 'package:pollo/features/home/presentation/manager/get_top_level_categories/get_top_level_categories_cubit.dart';
 import 'package:pollo/features/home/presentation/manager/home/home_cubit.dart';
-import 'package:pollo/features/products/presentation/manager/products_cubit.dart';
+import 'package:pollo/features/products/data/repos/product_repo_imp.dart';
+import 'package:pollo/features/products/presentation/manager/product_cubit/product_cubit.dart';
+import 'package:pollo/features/products/presentation/manager/product_ui_states/products_cubit.dart';
 import 'package:pollo/features/splash_onboarding/presentation/manager/onboarding_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -52,8 +55,7 @@ Future<void> setupServiceLocator() async {
   getIt.registerFactory<HomeCubit>(() => HomeCubit(
           homeRepo: HomeRepoImp(
         apiService: getIt.get<ApiService>(),
-      ))
-        ..getAllCategories());
+      )));
   getIt.registerFactory<GetTopLevelCategoriesCubit>(
       () => GetTopLevelCategoriesCubit(
               homeRepo: HomeRepoImp(
@@ -71,6 +73,18 @@ Future<void> setupServiceLocator() async {
     () => GetSubAdsCubit(
       homeRepo: HomeRepoImp(
         apiService: getIt.get<ApiService>(),
+      ),
+    ),
+  );
+  getIt.registerFactory<SendOtpCubit>(
+    () => SendOtpCubit(
+      authRepo: AuthRepoImpl(apiService: getIt.get<ApiService>()),
+    ),
+  );
+  getIt.registerFactory<ProductCubit>(
+    () => ProductCubit(
+      productRepo: ProductRepoImp(
+        apiService: getIt<ApiService>(),
       ),
     ),
   );

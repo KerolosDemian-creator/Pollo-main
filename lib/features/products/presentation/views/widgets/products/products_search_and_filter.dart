@@ -7,7 +7,7 @@ import 'package:pollo/core/helpers/locale_keys.dart';
 import 'package:pollo/core/resources/assets.dart';
 import 'package:pollo/core/resources/colors.dart';
 import 'package:pollo/core/widgets/app_text_field.dart';
-import 'package:pollo/features/products/presentation/manager/products_cubit.dart';
+import 'package:pollo/features/products/presentation/manager/product_ui_states/products_cubit.dart';
 import 'package:pollo/features/products/presentation/views/widgets/products/products_filter_bottom_sheet.dart';
 
 class ProductsSearchAndFilter extends StatelessWidget {

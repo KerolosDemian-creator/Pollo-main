@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pollo/core/helpers/extensions.dart';
 import 'package:pollo/core/resources/assets.dart';
-import 'package:pollo/features/products/presentation/manager/products_cubit.dart';
+import 'package:pollo/features/products/presentation/manager/product_ui_states/products_cubit.dart';
 
 class ProductHeaderCarousel extends StatelessWidget {
   const ProductHeaderCarousel({

@@ -5,7 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pollo/core/resources/assets.dart';
 import 'package:pollo/core/resources/styles.dart';
 import 'package:pollo/core/widgets/animation_wrapper/animation_wrapper.dart';
-import 'package:pollo/features/products/presentation/manager/products_cubit.dart';
+import 'package:pollo/features/products/presentation/manager/product_ui_states/products_cubit.dart';
 
 class ProductHeaderCarouselItemCount extends StatelessWidget {
   const ProductHeaderCarouselItemCount({

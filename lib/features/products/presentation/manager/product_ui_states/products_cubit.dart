@@ -30,7 +30,8 @@ class ProductsCubit extends Cubit<ProductsState> {
     emit(SortByUpdated());
   }
 
-  final CarouselSliderController carouselController = CarouselSliderController();
+  final CarouselSliderController carouselController =
+      CarouselSliderController();
   int activeIndex = 0;
 
   void setCurrentPage(int index) {

@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pollo/core/helpers/locale_keys.dart';
 import 'package:pollo/core/resources/colors.dart';
 import 'package:pollo/core/resources/styles.dart';
-import 'package:pollo/features/products/presentation/manager/products_cubit.dart';
+import 'package:pollo/features/products/presentation/manager/product_ui_states/products_cubit.dart';
 import 'package:pollo/features/products/presentation/views/widgets/products/sort_by_pop_up_menu.dart';
 
 class SearchResultsCountAndSortBy extends StatelessWidget {

@@ -13,7 +13,7 @@ _MerchantModel _$MerchantModelFromJson(Map<String, dynamic> json) =>
       lastName: json['last_name'] as String,
       phone: json['phone'] as String?,
       email: json['email'] as String,
-      username: json['username'] as String,
+      username: json['username'] as String?,
       rating: (json['reviews_avg_rating'] as num).toDouble(),
       createdAt: DateTime.parse(json['created_at'] as String),
     );

@@ -11,20 +11,23 @@ class ProductsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        8.verticalSpace,
-        ProductsSearchAndFilter(),
-        8.verticalSpace,
-        const SearchResultsCountAndSortBy(),
-        4.verticalSpace,
-        Divider(
-          height: 0,
-          color: AppColors.border,
-          thickness: 0.5.h,
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(child: 8.verticalSpace),
+        SliverToBoxAdapter(child: ProductsSearchAndFilter()),
+        SliverToBoxAdapter(child: 8.verticalSpace),
+        const SliverToBoxAdapter(child: SearchResultsCountAndSortBy()),
+        SliverToBoxAdapter(child: 4.verticalSpace),
+        SliverToBoxAdapter(
+          child: Divider(
+            height: 0,
+            color: AppColors.border,
+            thickness: 0.5.h,
+          ),
         ),
-        16.verticalSpace,
-        const ViewAll(),
+        SliverToBoxAdapter(child: 16.verticalSpace),
+        const SliverToBoxAdapter(child: ViewAll()),
+        SliverToBoxAdapter(child: 8.verticalSpace),
         const ProductsListView(),
       ],
     );

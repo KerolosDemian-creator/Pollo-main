@@ -5,7 +5,8 @@ import 'package:pollo/features/auth/presentation/views/widgets/verify_otp/verify
 import 'package:pollo/features/auth/presentation/views/widgets/verify_otp/verify_otp_header.dart';
 
 class VerifyOtpBody extends StatelessWidget {
-  const VerifyOtpBody({super.key});
+  const VerifyOtpBody({super.key, required this.email});
+  final String email;
 
   @override
   Widget build(BuildContext context) {
@@ -17,9 +18,11 @@ class VerifyOtpBody extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Column(
             spacing: 24.h,
-            children: const [
-              VerifyOtpPinPut(),
-              VerifyOtpFooter(),
+            children: [
+              const VerifyOtpPinPut(),
+              VerifyOtpFooter(
+                email: email,
+              ),
             ],
           ),
         )

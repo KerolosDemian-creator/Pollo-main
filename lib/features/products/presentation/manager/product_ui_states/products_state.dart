@@ -10,4 +10,3 @@ final class PriceRangeUpdated extends ProductsState {}
 final class SortByUpdated extends ProductsState {}
 
 final class CarouselIndexChanged extends ProductsState {}
-

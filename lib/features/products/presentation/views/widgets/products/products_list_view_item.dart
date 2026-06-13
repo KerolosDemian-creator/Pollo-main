@@ -8,14 +8,15 @@ import 'package:pollo/core/resources/assets.dart';
 import 'package:pollo/core/resources/colors.dart';
 import 'package:pollo/core/resources/styles.dart';
 import 'package:pollo/core/widgets/star_rating.dart';
+import 'package:pollo/features/products/data/models/product_model/product_model.dart';
 
 class ProductsListViewItem extends StatelessWidget {
   const ProductsListViewItem({
     super.key,
-    required this.heroTag,
+    required this.product,
   });
 
-  final String heroTag;
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +30,15 @@ class ProductsListViewItem extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadiusGeometry.horizontal(
-              left: AppFunctions.isEnglish(context) ? Radius.circular(8.r) : null,
-              right: AppFunctions.isEnglish(context) ? null : Radius.circular(8.r),
+              left:
+                  AppFunctions.isEnglish(context) ? Radius.circular(8.r) : null,
+              right:
+                  AppFunctions.isEnglish(context) ? null : Radius.circular(8.r),
             ),
             child: Hero(
-              tag: heroTag,
-              child: Image.asset(
-                AppImages.cat,
+              tag: product.name,
+              child: Image.network(
+                product.image,
                 height: 155.h,
                 width: 130.w,
                 fit: BoxFit.cover,
@@ -54,7 +57,7 @@ class ProductsListViewItem extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          'White Cat',
+                          product.name,
                           style: TextStyles.style16Medium(),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -67,7 +70,7 @@ class ProductsListViewItem extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    '${context.tr(LocaleKeys.price)} 500 L.E',
+                    '${context.tr(LocaleKeys.price)} ${product.price}',
                     style: TextStyles.style16Medium(),
                   ),
                   StarRating(
@@ -76,14 +79,16 @@ class ProductsListViewItem extends StatelessWidget {
                     onRatingUpdate: (value) {},
                   ),
                   Text(
-                    'Sharkia - Zagazig',
-                    style: TextStyles.style14Medium(color: AppColors.secondaryText),
+                    '${product.state.name} - ${product.city.name}',
+                    style: TextStyles.style14Medium(
+                        color: AppColors.secondaryText),
                   ),
                   Text(
                     context.tr(
                       LocaleKeys.daysAgo.plural(2),
                     ),
-                    style: TextStyles.style14Medium(color: AppColors.secondaryText),
+                    style: TextStyles.style14Medium(
+                        color: AppColors.secondaryText),
                   ),
                 ],
               ),
