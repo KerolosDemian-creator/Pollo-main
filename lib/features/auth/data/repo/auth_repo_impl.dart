@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:pollo/core/networking/api_endpoints.dart';
 import 'package:pollo/core/networking/api_failure.dart';
 import 'package:pollo/core/networking/api_services.dart';
+import 'package:pollo/core/shared_pref/shared_pref_helper.dart';
 import 'package:pollo/features/auth/data/models/forget_model/forget_model.dart';
 import 'package:pollo/features/auth/data/models/login_model/login_model.dart';
 import 'package:pollo/features/auth/data/models/sign_up_model/sign_up_model.dart';
@@ -24,7 +25,14 @@ class AuthRepoImpl implements AuthRepo {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return right(LoginModel.fromJson(response.data));
+        final loginModel = LoginModel.fromJson(response.data);
+
+        await SharedPrefHelper.setData(
+          key: 'token',
+          value: loginModel.token,
+        );
+
+        return right(loginModel);
       } else {
         return left(ServerFailure.fromResponse(
           statusCode: response.statusCode ?? 500,

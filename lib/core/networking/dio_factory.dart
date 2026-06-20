@@ -36,14 +36,11 @@ class DioFactory {
         connectTimeout: _defaultTimeout,
         receiveTimeout: _defaultTimeout,
         sendTimeout: _defaultTimeout,
-        // ✅ السطرين دول هم "القاضية" لمشكلة الـ 302
         headers: {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
         },
-        // ✅ ده بيمنع Dio إنه يتبع التحويل التلقائي لصفحات الويب
         followRedirects: false,
-        // ✅ ده بيخلي الـ 302 يعتبر خطأ (Exception) فـ يروح للـ Failure بتاعك فوراً
         validateStatus: (status) => status != null && status < 300,
       ),
     );
@@ -58,10 +55,12 @@ class DioFactory {
       InterceptorsWrapper(
         onRequest: (options, handler) async {
           final token = SharedPrefHelper.getString(key: SharedPrefKeys.token);
+          print("🔥 TOKEN IN INTERCEPTOR = $token");
+          print("🔥 BEFORE HEADERS = ${options.headers}");
           if (token.isNotEmpty && !AppFunctions.isTokenExpired(token)) {
             options.headers['Authorization'] = 'Bearer $token';
           }
-          return handler.next(options); // Continue the request
+          return handler.next(options);
         },
       ),
     );

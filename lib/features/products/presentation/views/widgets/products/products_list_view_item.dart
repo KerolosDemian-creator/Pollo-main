@@ -1,12 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pollo/core/helpers/app_functions.dart';
 import 'package:pollo/core/helpers/locale_keys.dart';
-import 'package:pollo/core/resources/assets.dart';
 import 'package:pollo/core/resources/colors.dart';
 import 'package:pollo/core/resources/styles.dart';
+import 'package:pollo/core/widgets/favorite/fav_heart_button.dart';
 import 'package:pollo/core/widgets/star_rating.dart';
 import 'package:pollo/features/products/data/models/product_model/product_model.dart';
 
@@ -62,11 +61,7 @@ class ProductsListViewItem extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      SvgPicture.asset(
-                        AppSvgs.heartOutlined,
-                        width: 24.r,
-                        height: 24.r,
-                      ),
+                      FavHeartButton(product: product)
                     ],
                   ),
                   Text(
@@ -74,21 +69,21 @@ class ProductsListViewItem extends StatelessWidget {
                     style: TextStyles.style16Medium(),
                   ),
                   StarRating(
-                    rating: 3.2,
+                    rating: product.reviewsAvgRating?.toDouble() ?? 0.0,
                     ignoreGestures: true,
                     onRatingUpdate: (value) {},
                   ),
                   Text(
                     '${product.state.name} - ${product.city.name}',
                     style: TextStyles.style14Medium(
-                        color: AppColors.secondaryText),
+                      color: AppColors.secondaryText,
+                    ),
                   ),
                   Text(
-                    context.tr(
-                      LocaleKeys.daysAgo.plural(2),
-                    ),
+                    context.tr(LocaleKeys.daysAgo.plural(2)),
                     style: TextStyles.style14Medium(
-                        color: AppColors.secondaryText),
+                      color: AppColors.secondaryText,
+                    ),
                   ),
                 ],
               ),

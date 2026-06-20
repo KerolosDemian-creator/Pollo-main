@@ -10,6 +10,10 @@ import 'package:pollo/features/auth/presentation/manager/send_otp_cubit/send_otp
 import 'package:pollo/features/auth/presentation/manager/sign_up_cubit/sign_up_cubit.dart';
 import 'package:pollo/features/bottom_nav/presentation/manager/bottom_nav_cubit.dart';
 import 'package:pollo/features/drawer_pages/presentation/manager/drawer_pages_cubit.dart';
+import 'package:pollo/features/favorite/data/repo/fav_repo_imp.dart';
+import 'package:pollo/features/favorite/presentation/manager/delete_fav_product/delete_fav_product_cubit.dart';
+import 'package:pollo/features/favorite/presentation/manager/fav_cubit/fav_cubit.dart';
+import 'package:pollo/features/favorite/presentation/manager/get_fav_products/get_fav_products_cubit.dart';
 import 'package:pollo/features/home/data/repo/home_repo_imp.dart';
 import 'package:pollo/features/home/presentation/manager/Carousel_cubit.dart';
 import 'package:pollo/features/home/presentation/manager/get_sub_ads/get_sub_ads_cubit.dart';
@@ -95,4 +99,26 @@ Future<void> setupServiceLocator() async {
   // <---------------------------------------------------------------------------->
   // Drawer Pages
   getIt.registerFactory<DrawerPagesCubit>(() => DrawerPagesCubit());
+
+  // <---------------------------------------------------------------------------->
+  // Favorite Products
+  getIt.registerFactory<FavCubit>(
+    () => FavCubit(
+      favRepo: FavRepoImp(
+        apiService: getIt.get<ApiService>(),
+      ),
+    ),
+  );
+  getIt.registerLazySingleton<GetFavProductsCubit>(
+    () => GetFavProductsCubit(
+      favRepo: FavRepoImp(apiService: getIt.get<ApiService>()),
+    ),
+  );
+  getIt.registerFactory<DeleteFavProductCubit>(
+    () => DeleteFavProductCubit(
+      favRepo: FavRepoImp(
+        apiService: getIt.get<ApiService>(),
+      ),
+    ),
+  );
 }

@@ -5,7 +5,7 @@ part 'sub_ads_model.freezed.dart';
 part 'sub_ads_model.g.dart';
 
 @freezed
-class SubAdsModel with _$SubAdsModel {
+abstract class SubAdsModel with _$SubAdsModel {
   const factory SubAdsModel({
     required int id,
     required String image,
@@ -22,54 +22,4 @@ class SubAdsModel with _$SubAdsModel {
 
   factory SubAdsModel.fromJson(Map<String, dynamic> json) =>
       _$SubAdsModelFromJson(json);
-
-  @override
-  // TODO: implement category
-  CategoryModel get category => throw UnimplementedError();
-
-  @override
-  // TODO: implement cityId
-  int? get cityId => throw UnimplementedError();
-
-  @override
-  // TODO: implement countryId
-  int? get countryId => throw UnimplementedError();
-
-  @override
-  // TODO: implement createdAt
-  String get createdAt => throw UnimplementedError();
-
-  @override
-  // TODO: implement gallery
-  List<dynamic> get gallery => throw UnimplementedError();
-
-  @override
-  // TODO: implement id
-  int get id => throw UnimplementedError();
-
-  @override
-  // TODO: implement image
-  String get image => throw UnimplementedError();
-
-  @override
-  // TODO: implement likesCount
-  int get likesCount => throw UnimplementedError();
-
-  @override
-  // TODO: implement mobile
-  String get mobile => throw UnimplementedError();
-
-  @override
-  // TODO: implement name
-  String get name => throw UnimplementedError();
-
-  @override
-  // TODO: implement stateId
-  int? get stateId => throw UnimplementedError();
-
-  @override
-  Map<String, dynamic> toJson() {
-    // TODO: implement toJson
-    throw UnimplementedError();
-  }
 }

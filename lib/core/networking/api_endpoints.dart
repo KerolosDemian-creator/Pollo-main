@@ -9,4 +9,7 @@ class ApiEndpoints {
   static String subAds(int id) => 'ads?category_id=$id';
   static const String sendOtp = 'forgot-password/send-otp';
   static String getProducts(int id) => 'products?sub_category=$id';
+  static const String addToFav = 'wishlists/store';
+  static String removeFromFav(int id) => 'wishlists/destroy/$id';
+  static const String getFavProducts = 'wishlists/list';
 }

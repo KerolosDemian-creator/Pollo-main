@@ -21,15 +21,21 @@ mixin _$ProductModel {
   String get price;
   String get description;
   @JsonKey(name: 'remove_at')
-  String get removeAt;
+  String? get removeAt;
   MerchantModel? get merchant;
-  CategoryModel get category;
+  @JsonKey(name: 'category_id')
+  int? get categoryId;
+  @JsonKey(name: 'reviews_avg_rating')
+  double?
+      get reviewsAvgRating; // 👈 تم إضافة الـ Rating هنا كـ num لتفادي مشاكل الـ int/double
+  @CategoryConverter()
+  CategoryDetailModel? get category;
   CountryModel get country;
   StateModel get state;
   CityModel get city;
   String? get latitude;
   String? get longitude;
-  LocationModel get location;
+  LocationModel? get location;
   @JsonKey(name: 'created_at')
   String get createdAt;
 
@@ -60,6 +66,10 @@ mixin _$ProductModel {
                 other.removeAt == removeAt) &&
             (identical(other.merchant, merchant) ||
                 other.merchant == merchant) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.reviewsAvgRating, reviewsAvgRating) ||
+                other.reviewsAvgRating == reviewsAvgRating) &&
             (identical(other.category, category) ||
                 other.category == category) &&
             (identical(other.country, country) || other.country == country) &&
@@ -87,6 +97,8 @@ mixin _$ProductModel {
       description,
       removeAt,
       merchant,
+      categoryId,
+      reviewsAvgRating,
       category,
       country,
       state,
@@ -98,7 +110,7 @@ mixin _$ProductModel {
 
   @override
   String toString() {
-    return 'ProductModel(id: $id, image: $image, gallery: $gallery, name: $name, price: $price, description: $description, removeAt: $removeAt, merchant: $merchant, category: $category, country: $country, state: $state, city: $city, latitude: $latitude, longitude: $longitude, location: $location, createdAt: $createdAt)';
+    return 'ProductModel(id: $id, image: $image, gallery: $gallery, name: $name, price: $price, description: $description, removeAt: $removeAt, merchant: $merchant, categoryId: $categoryId, reviewsAvgRating: $reviewsAvgRating, category: $category, country: $country, state: $state, city: $city, latitude: $latitude, longitude: $longitude, location: $location, createdAt: $createdAt)';
   }
 }
 
@@ -115,23 +127,25 @@ abstract mixin class $ProductModelCopyWith<$Res> {
       String name,
       String price,
       String description,
-      @JsonKey(name: 'remove_at') String removeAt,
+      @JsonKey(name: 'remove_at') String? removeAt,
       MerchantModel? merchant,
-      CategoryModel category,
+      @JsonKey(name: 'category_id') int? categoryId,
+      @JsonKey(name: 'reviews_avg_rating') double? reviewsAvgRating,
+      @CategoryConverter() CategoryDetailModel? category,
       CountryModel country,
       StateModel state,
       CityModel city,
       String? latitude,
       String? longitude,
-      LocationModel location,
+      LocationModel? location,
       @JsonKey(name: 'created_at') String createdAt});
 
   $MerchantModelCopyWith<$Res>? get merchant;
-  $CategoryModelCopyWith<$Res> get category;
+  $CategoryDetailModelCopyWith<$Res>? get category;
   $CountryModelCopyWith<$Res> get country;
   $StateModelCopyWith<$Res> get state;
   $CityModelCopyWith<$Res> get city;
-  $LocationModelCopyWith<$Res> get location;
+  $LocationModelCopyWith<$Res>? get location;
 }
 
 /// @nodoc
@@ -152,15 +166,17 @@ class _$ProductModelCopyWithImpl<$Res> implements $ProductModelCopyWith<$Res> {
     Object? name = null,
     Object? price = null,
     Object? description = null,
-    Object? removeAt = null,
+    Object? removeAt = freezed,
     Object? merchant = freezed,
-    Object? category = null,
+    Object? categoryId = freezed,
+    Object? reviewsAvgRating = freezed,
+    Object? category = freezed,
     Object? country = null,
     Object? state = null,
     Object? city = null,
     Object? latitude = freezed,
     Object? longitude = freezed,
-    Object? location = null,
+    Object? location = freezed,
     Object? createdAt = null,
   }) {
     return _then(_self.copyWith(
@@ -188,18 +204,26 @@ class _$ProductModelCopyWithImpl<$Res> implements $ProductModelCopyWith<$Res> {
           ? _self.description
           : description // ignore: cast_nullable_to_non_nullable
               as String,
-      removeAt: null == removeAt
+      removeAt: freezed == removeAt
           ? _self.removeAt
           : removeAt // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       merchant: freezed == merchant
           ? _self.merchant
           : merchant // ignore: cast_nullable_to_non_nullable
               as MerchantModel?,
-      category: null == category
+      categoryId: freezed == categoryId
+          ? _self.categoryId
+          : categoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      reviewsAvgRating: freezed == reviewsAvgRating
+          ? _self.reviewsAvgRating
+          : reviewsAvgRating // ignore: cast_nullable_to_non_nullable
+              as double?,
+      category: freezed == category
           ? _self.category
           : category // ignore: cast_nullable_to_non_nullable
-              as CategoryModel,
+              as CategoryDetailModel?,
       country: null == country
           ? _self.country
           : country // ignore: cast_nullable_to_non_nullable
@@ -220,10 +244,10 @@ class _$ProductModelCopyWithImpl<$Res> implements $ProductModelCopyWith<$Res> {
           ? _self.longitude
           : longitude // ignore: cast_nullable_to_non_nullable
               as String?,
-      location: null == location
+      location: freezed == location
           ? _self.location
           : location // ignore: cast_nullable_to_non_nullable
-              as LocationModel,
+              as LocationModel?,
       createdAt: null == createdAt
           ? _self.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -249,8 +273,12 @@ class _$ProductModelCopyWithImpl<$Res> implements $ProductModelCopyWith<$Res> {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $CategoryModelCopyWith<$Res> get category {
-    return $CategoryModelCopyWith<$Res>(_self.category, (value) {
+  $CategoryDetailModelCopyWith<$Res>? get category {
+    if (_self.category == null) {
+      return null;
+    }
+
+    return $CategoryDetailModelCopyWith<$Res>(_self.category!, (value) {
       return _then(_self.copyWith(category: value));
     });
   }
@@ -289,8 +317,12 @@ class _$ProductModelCopyWithImpl<$Res> implements $ProductModelCopyWith<$Res> {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $LocationModelCopyWith<$Res> get location {
-    return $LocationModelCopyWith<$Res>(_self.location, (value) {
+  $LocationModelCopyWith<$Res>? get location {
+    if (_self.location == null) {
+      return null;
+    }
+
+    return $LocationModelCopyWith<$Res>(_self.location!, (value) {
       return _then(_self.copyWith(location: value));
     });
   }
@@ -396,15 +428,17 @@ extension ProductModelPatterns on ProductModel {
             String name,
             String price,
             String description,
-            @JsonKey(name: 'remove_at') String removeAt,
+            @JsonKey(name: 'remove_at') String? removeAt,
             MerchantModel? merchant,
-            CategoryModel category,
+            @JsonKey(name: 'category_id') int? categoryId,
+            @JsonKey(name: 'reviews_avg_rating') double? reviewsAvgRating,
+            @CategoryConverter() CategoryDetailModel? category,
             CountryModel country,
             StateModel state,
             CityModel city,
             String? latitude,
             String? longitude,
-            LocationModel location,
+            LocationModel? location,
             @JsonKey(name: 'created_at') String createdAt)?
         $default, {
     required TResult orElse(),
@@ -421,6 +455,8 @@ extension ProductModelPatterns on ProductModel {
             _that.description,
             _that.removeAt,
             _that.merchant,
+            _that.categoryId,
+            _that.reviewsAvgRating,
             _that.category,
             _that.country,
             _that.state,
@@ -456,15 +492,17 @@ extension ProductModelPatterns on ProductModel {
             String name,
             String price,
             String description,
-            @JsonKey(name: 'remove_at') String removeAt,
+            @JsonKey(name: 'remove_at') String? removeAt,
             MerchantModel? merchant,
-            CategoryModel category,
+            @JsonKey(name: 'category_id') int? categoryId,
+            @JsonKey(name: 'reviews_avg_rating') double? reviewsAvgRating,
+            @CategoryConverter() CategoryDetailModel? category,
             CountryModel country,
             StateModel state,
             CityModel city,
             String? latitude,
             String? longitude,
-            LocationModel location,
+            LocationModel? location,
             @JsonKey(name: 'created_at') String createdAt)
         $default,
   ) {
@@ -480,6 +518,8 @@ extension ProductModelPatterns on ProductModel {
             _that.description,
             _that.removeAt,
             _that.merchant,
+            _that.categoryId,
+            _that.reviewsAvgRating,
             _that.category,
             _that.country,
             _that.state,
@@ -514,15 +554,17 @@ extension ProductModelPatterns on ProductModel {
             String name,
             String price,
             String description,
-            @JsonKey(name: 'remove_at') String removeAt,
+            @JsonKey(name: 'remove_at') String? removeAt,
             MerchantModel? merchant,
-            CategoryModel category,
+            @JsonKey(name: 'category_id') int? categoryId,
+            @JsonKey(name: 'reviews_avg_rating') double? reviewsAvgRating,
+            @CategoryConverter() CategoryDetailModel? category,
             CountryModel country,
             StateModel state,
             CityModel city,
             String? latitude,
             String? longitude,
-            LocationModel location,
+            LocationModel? location,
             @JsonKey(name: 'created_at') String createdAt)?
         $default,
   ) {
@@ -538,6 +580,8 @@ extension ProductModelPatterns on ProductModel {
             _that.description,
             _that.removeAt,
             _that.merchant,
+            _that.categoryId,
+            _that.reviewsAvgRating,
             _that.category,
             _that.country,
             _that.state,
@@ -562,15 +606,17 @@ class _ProductModel implements ProductModel {
       required this.name,
       required this.price,
       required this.description,
-      @JsonKey(name: 'remove_at') required this.removeAt,
+      @JsonKey(name: 'remove_at') this.removeAt,
       this.merchant,
-      required this.category,
+      @JsonKey(name: 'category_id') this.categoryId,
+      @JsonKey(name: 'reviews_avg_rating') this.reviewsAvgRating,
+      @CategoryConverter() this.category,
       required this.country,
       required this.state,
       required this.city,
       this.latitude,
       this.longitude,
-      required this.location,
+      this.location,
       @JsonKey(name: 'created_at') required this.createdAt})
       : _gallery = gallery;
   factory _ProductModel.fromJson(Map<String, dynamic> json) =>
@@ -597,11 +643,19 @@ class _ProductModel implements ProductModel {
   final String description;
   @override
   @JsonKey(name: 'remove_at')
-  final String removeAt;
+  final String? removeAt;
   @override
   final MerchantModel? merchant;
   @override
-  final CategoryModel category;
+  @JsonKey(name: 'category_id')
+  final int? categoryId;
+  @override
+  @JsonKey(name: 'reviews_avg_rating')
+  final double? reviewsAvgRating;
+// 👈 تم إضافة الـ Rating هنا كـ num لتفادي مشاكل الـ int/double
+  @override
+  @CategoryConverter()
+  final CategoryDetailModel? category;
   @override
   final CountryModel country;
   @override
@@ -613,7 +667,7 @@ class _ProductModel implements ProductModel {
   @override
   final String? longitude;
   @override
-  final LocationModel location;
+  final LocationModel? location;
   @override
   @JsonKey(name: 'created_at')
   final String createdAt;
@@ -649,6 +703,10 @@ class _ProductModel implements ProductModel {
                 other.removeAt == removeAt) &&
             (identical(other.merchant, merchant) ||
                 other.merchant == merchant) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
+            (identical(other.reviewsAvgRating, reviewsAvgRating) ||
+                other.reviewsAvgRating == reviewsAvgRating) &&
             (identical(other.category, category) ||
                 other.category == category) &&
             (identical(other.country, country) || other.country == country) &&
@@ -676,6 +734,8 @@ class _ProductModel implements ProductModel {
       description,
       removeAt,
       merchant,
+      categoryId,
+      reviewsAvgRating,
       category,
       country,
       state,
@@ -687,7 +747,7 @@ class _ProductModel implements ProductModel {
 
   @override
   String toString() {
-    return 'ProductModel(id: $id, image: $image, gallery: $gallery, name: $name, price: $price, description: $description, removeAt: $removeAt, merchant: $merchant, category: $category, country: $country, state: $state, city: $city, latitude: $latitude, longitude: $longitude, location: $location, createdAt: $createdAt)';
+    return 'ProductModel(id: $id, image: $image, gallery: $gallery, name: $name, price: $price, description: $description, removeAt: $removeAt, merchant: $merchant, categoryId: $categoryId, reviewsAvgRating: $reviewsAvgRating, category: $category, country: $country, state: $state, city: $city, latitude: $latitude, longitude: $longitude, location: $location, createdAt: $createdAt)';
   }
 }
 
@@ -706,21 +766,23 @@ abstract mixin class _$ProductModelCopyWith<$Res>
       String name,
       String price,
       String description,
-      @JsonKey(name: 'remove_at') String removeAt,
+      @JsonKey(name: 'remove_at') String? removeAt,
       MerchantModel? merchant,
-      CategoryModel category,
+      @JsonKey(name: 'category_id') int? categoryId,
+      @JsonKey(name: 'reviews_avg_rating') double? reviewsAvgRating,
+      @CategoryConverter() CategoryDetailModel? category,
       CountryModel country,
       StateModel state,
       CityModel city,
       String? latitude,
       String? longitude,
-      LocationModel location,
+      LocationModel? location,
       @JsonKey(name: 'created_at') String createdAt});
 
   @override
   $MerchantModelCopyWith<$Res>? get merchant;
   @override
-  $CategoryModelCopyWith<$Res> get category;
+  $CategoryDetailModelCopyWith<$Res>? get category;
   @override
   $CountryModelCopyWith<$Res> get country;
   @override
@@ -728,7 +790,7 @@ abstract mixin class _$ProductModelCopyWith<$Res>
   @override
   $CityModelCopyWith<$Res> get city;
   @override
-  $LocationModelCopyWith<$Res> get location;
+  $LocationModelCopyWith<$Res>? get location;
 }
 
 /// @nodoc
@@ -750,15 +812,17 @@ class __$ProductModelCopyWithImpl<$Res>
     Object? name = null,
     Object? price = null,
     Object? description = null,
-    Object? removeAt = null,
+    Object? removeAt = freezed,
     Object? merchant = freezed,
-    Object? category = null,
+    Object? categoryId = freezed,
+    Object? reviewsAvgRating = freezed,
+    Object? category = freezed,
     Object? country = null,
     Object? state = null,
     Object? city = null,
     Object? latitude = freezed,
     Object? longitude = freezed,
-    Object? location = null,
+    Object? location = freezed,
     Object? createdAt = null,
   }) {
     return _then(_ProductModel(
@@ -786,18 +850,26 @@ class __$ProductModelCopyWithImpl<$Res>
           ? _self.description
           : description // ignore: cast_nullable_to_non_nullable
               as String,
-      removeAt: null == removeAt
+      removeAt: freezed == removeAt
           ? _self.removeAt
           : removeAt // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       merchant: freezed == merchant
           ? _self.merchant
           : merchant // ignore: cast_nullable_to_non_nullable
               as MerchantModel?,
-      category: null == category
+      categoryId: freezed == categoryId
+          ? _self.categoryId
+          : categoryId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      reviewsAvgRating: freezed == reviewsAvgRating
+          ? _self.reviewsAvgRating
+          : reviewsAvgRating // ignore: cast_nullable_to_non_nullable
+              as double?,
+      category: freezed == category
           ? _self.category
           : category // ignore: cast_nullable_to_non_nullable
-              as CategoryModel,
+              as CategoryDetailModel?,
       country: null == country
           ? _self.country
           : country // ignore: cast_nullable_to_non_nullable
@@ -818,10 +890,10 @@ class __$ProductModelCopyWithImpl<$Res>
           ? _self.longitude
           : longitude // ignore: cast_nullable_to_non_nullable
               as String?,
-      location: null == location
+      location: freezed == location
           ? _self.location
           : location // ignore: cast_nullable_to_non_nullable
-              as LocationModel,
+              as LocationModel?,
       createdAt: null == createdAt
           ? _self.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -847,8 +919,12 @@ class __$ProductModelCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $CategoryModelCopyWith<$Res> get category {
-    return $CategoryModelCopyWith<$Res>(_self.category, (value) {
+  $CategoryDetailModelCopyWith<$Res>? get category {
+    if (_self.category == null) {
+      return null;
+    }
+
+    return $CategoryDetailModelCopyWith<$Res>(_self.category!, (value) {
       return _then(_self.copyWith(category: value));
     });
   }
@@ -887,10 +963,384 @@ class __$ProductModelCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $LocationModelCopyWith<$Res> get location {
-    return $LocationModelCopyWith<$Res>(_self.location, (value) {
+  $LocationModelCopyWith<$Res>? get location {
+    if (_self.location == null) {
+      return null;
+    }
+
+    return $LocationModelCopyWith<$Res>(_self.location!, (value) {
       return _then(_self.copyWith(location: value));
     });
+  }
+}
+
+/// @nodoc
+mixin _$CategoryDetailModel {
+  int get id;
+  String get image;
+  String get name;
+  @JsonKey(name: 'created_at')
+  String? get createdAt;
+
+  /// Create a copy of CategoryDetailModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $CategoryDetailModelCopyWith<CategoryDetailModel> get copyWith =>
+      _$CategoryDetailModelCopyWithImpl<CategoryDetailModel>(
+          this as CategoryDetailModel, _$identity);
+
+  /// Serializes this CategoryDetailModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is CategoryDetailModel &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.image, image) || other.image == image) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, image, name, createdAt);
+
+  @override
+  String toString() {
+    return 'CategoryDetailModel(id: $id, image: $image, name: $name, createdAt: $createdAt)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $CategoryDetailModelCopyWith<$Res> {
+  factory $CategoryDetailModelCopyWith(
+          CategoryDetailModel value, $Res Function(CategoryDetailModel) _then) =
+      _$CategoryDetailModelCopyWithImpl;
+  @useResult
+  $Res call(
+      {int id,
+      String image,
+      String name,
+      @JsonKey(name: 'created_at') String? createdAt});
+}
+
+/// @nodoc
+class _$CategoryDetailModelCopyWithImpl<$Res>
+    implements $CategoryDetailModelCopyWith<$Res> {
+  _$CategoryDetailModelCopyWithImpl(this._self, this._then);
+
+  final CategoryDetailModel _self;
+  final $Res Function(CategoryDetailModel) _then;
+
+  /// Create a copy of CategoryDetailModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? image = null,
+    Object? name = null,
+    Object? createdAt = freezed,
+  }) {
+    return _then(_self.copyWith(
+      id: null == id
+          ? _self.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      image: null == image
+          ? _self.image
+          : image // ignore: cast_nullable_to_non_nullable
+              as String,
+      name: null == name
+          ? _self.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      createdAt: freezed == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// Adds pattern-matching-related methods to [CategoryDetailModel].
+extension CategoryDetailModelPatterns on CategoryDetailModel {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_CategoryDetailModel value)? $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _CategoryDetailModel() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_CategoryDetailModel value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _CategoryDetailModel():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_CategoryDetailModel value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _CategoryDetailModel() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(int id, String image, String name,
+            @JsonKey(name: 'created_at') String? createdAt)?
+        $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _CategoryDetailModel() when $default != null:
+        return $default(_that.id, _that.image, _that.name, _that.createdAt);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(int id, String image, String name,
+            @JsonKey(name: 'created_at') String? createdAt)
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _CategoryDetailModel():
+        return $default(_that.id, _that.image, _that.name, _that.createdAt);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(int id, String image, String name,
+            @JsonKey(name: 'created_at') String? createdAt)?
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _CategoryDetailModel() when $default != null:
+        return $default(_that.id, _that.image, _that.name, _that.createdAt);
+      case _:
+        return null;
+    }
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _CategoryDetailModel implements CategoryDetailModel {
+  const _CategoryDetailModel(
+      {required this.id,
+      this.image = '',
+      required this.name,
+      @JsonKey(name: 'created_at') this.createdAt});
+  factory _CategoryDetailModel.fromJson(Map<String, dynamic> json) =>
+      _$CategoryDetailModelFromJson(json);
+
+  @override
+  final int id;
+  @override
+  @JsonKey()
+  final String image;
+  @override
+  final String name;
+  @override
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+
+  /// Create a copy of CategoryDetailModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$CategoryDetailModelCopyWith<_CategoryDetailModel> get copyWith =>
+      __$CategoryDetailModelCopyWithImpl<_CategoryDetailModel>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$CategoryDetailModelToJson(
+      this,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _CategoryDetailModel &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.image, image) || other.image == image) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, image, name, createdAt);
+
+  @override
+  String toString() {
+    return 'CategoryDetailModel(id: $id, image: $image, name: $name, createdAt: $createdAt)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$CategoryDetailModelCopyWith<$Res>
+    implements $CategoryDetailModelCopyWith<$Res> {
+  factory _$CategoryDetailModelCopyWith(_CategoryDetailModel value,
+          $Res Function(_CategoryDetailModel) _then) =
+      __$CategoryDetailModelCopyWithImpl;
+  @override
+  @useResult
+  $Res call(
+      {int id,
+      String image,
+      String name,
+      @JsonKey(name: 'created_at') String? createdAt});
+}
+
+/// @nodoc
+class __$CategoryDetailModelCopyWithImpl<$Res>
+    implements _$CategoryDetailModelCopyWith<$Res> {
+  __$CategoryDetailModelCopyWithImpl(this._self, this._then);
+
+  final _CategoryDetailModel _self;
+  final $Res Function(_CategoryDetailModel) _then;
+
+  /// Create a copy of CategoryDetailModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? id = null,
+    Object? image = null,
+    Object? name = null,
+    Object? createdAt = freezed,
+  }) {
+    return _then(_CategoryDetailModel(
+      id: null == id
+          ? _self.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      image: null == image
+          ? _self.image
+          : image // ignore: cast_nullable_to_non_nullable
+              as String,
+      name: null == name
+          ? _self.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      createdAt: freezed == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
   }
 }
 
@@ -1916,6 +2366,8 @@ class __$StateModelCopyWithImpl<$Res> implements _$StateModelCopyWith<$Res> {
 mixin _$CityModel {
   int get id;
   String get name;
+  String? get latitude;
+  String? get longitude;
 
   /// Create a copy of CityModel
   /// with the given fields replaced by the non-null parameter values.
@@ -1933,16 +2385,20 @@ mixin _$CityModel {
         (other.runtimeType == runtimeType &&
             other is CityModel &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name));
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.latitude, latitude) ||
+                other.latitude == latitude) &&
+            (identical(other.longitude, longitude) ||
+                other.longitude == longitude));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name);
+  int get hashCode => Object.hash(runtimeType, id, name, latitude, longitude);
 
   @override
   String toString() {
-    return 'CityModel(id: $id, name: $name)';
+    return 'CityModel(id: $id, name: $name, latitude: $latitude, longitude: $longitude)';
   }
 }
 
@@ -1951,7 +2407,7 @@ abstract mixin class $CityModelCopyWith<$Res> {
   factory $CityModelCopyWith(CityModel value, $Res Function(CityModel) _then) =
       _$CityModelCopyWithImpl;
   @useResult
-  $Res call({int id, String name});
+  $Res call({int id, String name, String? latitude, String? longitude});
 }
 
 /// @nodoc
@@ -1968,6 +2424,8 @@ class _$CityModelCopyWithImpl<$Res> implements $CityModelCopyWith<$Res> {
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? latitude = freezed,
+    Object? longitude = freezed,
   }) {
     return _then(_self.copyWith(
       id: null == id
@@ -1978,6 +2436,14 @@ class _$CityModelCopyWithImpl<$Res> implements $CityModelCopyWith<$Res> {
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      latitude: freezed == latitude
+          ? _self.latitude
+          : latitude // ignore: cast_nullable_to_non_nullable
+              as String?,
+      longitude: freezed == longitude
+          ? _self.longitude
+          : longitude // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -2075,13 +2541,14 @@ extension CityModelPatterns on CityModel {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(int id, String name)? $default, {
+    TResult Function(int id, String name, String? latitude, String? longitude)?
+        $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _CityModel() when $default != null:
-        return $default(_that.id, _that.name);
+        return $default(_that.id, _that.name, _that.latitude, _that.longitude);
       case _:
         return orElse();
     }
@@ -2102,12 +2569,13 @@ extension CityModelPatterns on CityModel {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(int id, String name) $default,
+    TResult Function(int id, String name, String? latitude, String? longitude)
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CityModel():
-        return $default(_that.id, _that.name);
+        return $default(_that.id, _that.name, _that.latitude, _that.longitude);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -2127,12 +2595,13 @@ extension CityModelPatterns on CityModel {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(int id, String name)? $default,
+    TResult? Function(int id, String name, String? latitude, String? longitude)?
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CityModel() when $default != null:
-        return $default(_that.id, _that.name);
+        return $default(_that.id, _that.name, _that.latitude, _that.longitude);
       case _:
         return null;
     }
@@ -2142,7 +2611,8 @@ extension CityModelPatterns on CityModel {
 /// @nodoc
 @JsonSerializable()
 class _CityModel implements CityModel {
-  const _CityModel({required this.id, required this.name});
+  const _CityModel(
+      {required this.id, required this.name, this.latitude, this.longitude});
   factory _CityModel.fromJson(Map<String, dynamic> json) =>
       _$CityModelFromJson(json);
 
@@ -2150,6 +2620,10 @@ class _CityModel implements CityModel {
   final int id;
   @override
   final String name;
+  @override
+  final String? latitude;
+  @override
+  final String? longitude;
 
   /// Create a copy of CityModel
   /// with the given fields replaced by the non-null parameter values.
@@ -2172,16 +2646,20 @@ class _CityModel implements CityModel {
         (other.runtimeType == runtimeType &&
             other is _CityModel &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name));
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.latitude, latitude) ||
+                other.latitude == latitude) &&
+            (identical(other.longitude, longitude) ||
+                other.longitude == longitude));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name);
+  int get hashCode => Object.hash(runtimeType, id, name, latitude, longitude);
 
   @override
   String toString() {
-    return 'CityModel(id: $id, name: $name)';
+    return 'CityModel(id: $id, name: $name, latitude: $latitude, longitude: $longitude)';
   }
 }
 
@@ -2193,7 +2671,7 @@ abstract mixin class _$CityModelCopyWith<$Res>
       __$CityModelCopyWithImpl;
   @override
   @useResult
-  $Res call({int id, String name});
+  $Res call({int id, String name, String? latitude, String? longitude});
 }
 
 /// @nodoc
@@ -2210,6 +2688,8 @@ class __$CityModelCopyWithImpl<$Res> implements _$CityModelCopyWith<$Res> {
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? latitude = freezed,
+    Object? longitude = freezed,
   }) {
     return _then(_CityModel(
       id: null == id
@@ -2220,14 +2700,22 @@ class __$CityModelCopyWithImpl<$Res> implements _$CityModelCopyWith<$Res> {
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      latitude: freezed == latitude
+          ? _self.latitude
+          : latitude // ignore: cast_nullable_to_non_nullable
+              as String?,
+      longitude: freezed == longitude
+          ? _self.longitude
+          : longitude // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
 
 /// @nodoc
 mixin _$LocationModel {
-  String? get lat;
-  String? get lng;
+  dynamic get lat;
+  dynamic get lng;
 
   /// Create a copy of LocationModel
   /// with the given fields replaced by the non-null parameter values.
@@ -2245,13 +2733,16 @@ mixin _$LocationModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is LocationModel &&
-            (identical(other.lat, lat) || other.lat == lat) &&
-            (identical(other.lng, lng) || other.lng == lng));
+            const DeepCollectionEquality().equals(other.lat, lat) &&
+            const DeepCollectionEquality().equals(other.lng, lng));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, lat, lng);
+  int get hashCode => Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(lat),
+      const DeepCollectionEquality().hash(lng));
 
   @override
   String toString() {
@@ -2265,7 +2756,7 @@ abstract mixin class $LocationModelCopyWith<$Res> {
           LocationModel value, $Res Function(LocationModel) _then) =
       _$LocationModelCopyWithImpl;
   @useResult
-  $Res call({String? lat, String? lng});
+  $Res call({dynamic lat, dynamic lng});
 }
 
 /// @nodoc
@@ -2288,11 +2779,11 @@ class _$LocationModelCopyWithImpl<$Res>
       lat: freezed == lat
           ? _self.lat
           : lat // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as dynamic,
       lng: freezed == lng
           ? _self.lng
           : lng // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as dynamic,
     ));
   }
 }
@@ -2390,7 +2881,7 @@ extension LocationModelPatterns on LocationModel {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(String? lat, String? lng)? $default, {
+    TResult Function(dynamic lat, dynamic lng)? $default, {
     required TResult orElse(),
   }) {
     final _that = this;
@@ -2417,7 +2908,7 @@ extension LocationModelPatterns on LocationModel {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(String? lat, String? lng) $default,
+    TResult Function(dynamic lat, dynamic lng) $default,
   ) {
     final _that = this;
     switch (_that) {
@@ -2442,7 +2933,7 @@ extension LocationModelPatterns on LocationModel {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(String? lat, String? lng)? $default,
+    TResult? Function(dynamic lat, dynamic lng)? $default,
   ) {
     final _that = this;
     switch (_that) {
@@ -2462,9 +2953,9 @@ class _LocationModel implements LocationModel {
       _$LocationModelFromJson(json);
 
   @override
-  final String? lat;
+  final dynamic lat;
   @override
-  final String? lng;
+  final dynamic lng;
 
   /// Create a copy of LocationModel
   /// with the given fields replaced by the non-null parameter values.
@@ -2486,13 +2977,16 @@ class _LocationModel implements LocationModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _LocationModel &&
-            (identical(other.lat, lat) || other.lat == lat) &&
-            (identical(other.lng, lng) || other.lng == lng));
+            const DeepCollectionEquality().equals(other.lat, lat) &&
+            const DeepCollectionEquality().equals(other.lng, lng));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, lat, lng);
+  int get hashCode => Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(lat),
+      const DeepCollectionEquality().hash(lng));
 
   @override
   String toString() {
@@ -2508,7 +3002,7 @@ abstract mixin class _$LocationModelCopyWith<$Res>
       __$LocationModelCopyWithImpl;
   @override
   @useResult
-  $Res call({String? lat, String? lng});
+  $Res call({dynamic lat, dynamic lng});
 }
 
 /// @nodoc
@@ -2531,11 +3025,11 @@ class __$LocationModelCopyWithImpl<$Res>
       lat: freezed == lat
           ? _self.lat
           : lat // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as dynamic,
       lng: freezed == lng
           ? _self.lng
           : lng // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as dynamic,
     ));
   }
 }

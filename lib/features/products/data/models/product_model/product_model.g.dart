@@ -17,19 +17,21 @@ _ProductModel _$ProductModelFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       price: json['price'] as String,
       description: json['description'] as String,
-      removeAt: json['remove_at'] as String,
+      removeAt: json['remove_at'] as String?,
       merchant: json['merchant'] == null
           ? null
           : MerchantModel.fromJson(json['merchant'] as Map<String, dynamic>),
-      category:
-          CategoryModel.fromJson(json['category'] as Map<String, dynamic>),
+      categoryId: (json['category_id'] as num?)?.toInt(),
+      reviewsAvgRating: (json['reviews_avg_rating'] as num?)?.toDouble(),
+      category: const CategoryConverter().fromJson(json['category']),
       country: CountryModel.fromJson(json['country'] as Map<String, dynamic>),
       state: StateModel.fromJson(json['state'] as Map<String, dynamic>),
       city: CityModel.fromJson(json['city'] as Map<String, dynamic>),
       latitude: json['latitude'] as String?,
       longitude: json['longitude'] as String?,
-      location:
-          LocationModel.fromJson(json['location'] as Map<String, dynamic>),
+      location: json['location'] == null
+          ? null
+          : LocationModel.fromJson(json['location'] as Map<String, dynamic>),
       createdAt: json['created_at'] as String,
     );
 
@@ -43,13 +45,32 @@ Map<String, dynamic> _$ProductModelToJson(_ProductModel instance) =>
       'description': instance.description,
       'remove_at': instance.removeAt,
       'merchant': instance.merchant,
-      'category': instance.category,
+      'category_id': instance.categoryId,
+      'reviews_avg_rating': instance.reviewsAvgRating,
+      'category': const CategoryConverter().toJson(instance.category),
       'country': instance.country,
       'state': instance.state,
       'city': instance.city,
       'latitude': instance.latitude,
       'longitude': instance.longitude,
       'location': instance.location,
+      'created_at': instance.createdAt,
+    };
+
+_CategoryDetailModel _$CategoryDetailModelFromJson(Map<String, dynamic> json) =>
+    _CategoryDetailModel(
+      id: (json['id'] as num).toInt(),
+      image: json['image'] as String? ?? '',
+      name: json['name'] as String,
+      createdAt: json['created_at'] as String?,
+    );
+
+Map<String, dynamic> _$CategoryDetailModelToJson(
+        _CategoryDetailModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'image': instance.image,
+      'name': instance.name,
       'created_at': instance.createdAt,
     };
 
@@ -97,18 +118,22 @@ Map<String, dynamic> _$StateModelToJson(_StateModel instance) =>
 _CityModel _$CityModelFromJson(Map<String, dynamic> json) => _CityModel(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
+      latitude: json['latitude'] as String?,
+      longitude: json['longitude'] as String?,
     );
 
 Map<String, dynamic> _$CityModelToJson(_CityModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
     };
 
 _LocationModel _$LocationModelFromJson(Map<String, dynamic> json) =>
     _LocationModel(
-      lat: json['lat'] as String?,
-      lng: json['lng'] as String?,
+      lat: json['lat'],
+      lng: json['lng'],
     );
 
 Map<String, dynamic> _$LocationModelToJson(_LocationModel instance) =>
